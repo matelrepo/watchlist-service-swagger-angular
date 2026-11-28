@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import {WatchlistComponent} from './watchlist-component/watchlist-component';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [WatchlistComponent],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

@@ -1,59 +1,29 @@
-# WatchlistWeb
+# Watchlist Web (Angular Client)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+A lightweight Angular standalone frontend for managing a trading symbol watchlist, built to consume the Spring Boot `watchlist-service` REST API and surface RFC 9457 / Spring `ProblemDetail` validation and conflict errors cleanly in the UI.
+This serves a study case to demonstrate Angular/Swagger
 
-## Development server
+## What This Slice Covers
 
-To start a local development server, run:
+* **Watchlist UI (`WatchlistComponent`):**
+  * Displays tracked trading symbols (`symbol`, `targetPrice`, `note`) fetched on load via `GET /api/watchlist`.
+  * Provides a reactive form (`ReactiveFormsModule`) to add new symbols via `POST /api/watchlist`.
+  * Supports deleting tracked symbols via `DELETE /api/watchlist/{id}`.
+* **Typed API Service (`WatchlistService`):**
+  * Wraps `HttpClient` calls against `http://localhost:8080/api/watchlist`.
+  * Uses strict TypeScript interfaces (`WatchlistItem`, `AddWatchlistItemRequest`) aligned with the backend DTOs.
+* **Structured Backend Error Handling (`formatApiError`):**
+  * Parses Spring Boot `ProblemDetail` payloads (`detail`, `title`, and the `errors` field-validation map) from `HttpErrorResponse` into readable UI alerts.
+  * Handles network/server-unreachable states (`status === 0`) gracefully.
 
-```bash
-ng serve
-```
+## Prerequisites
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+* **Node.js** (v22+ / v26) & **npm**
+* **Angular CLI** (`22.x`)
+* **Backend API running locally:** Start the Spring Boot `watchlist-service` on `http://localhost:8080` (with CORS enabled for `http://localhost:4200`) before using the UI.
 
-## Code scaffolding
+## Running Locally
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Install dependencies:
+   ```bash
+   npm install
